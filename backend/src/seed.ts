@@ -1,19 +1,31 @@
 import "dotenv/config";
 import * as bcrypt from "bcryptjs";
 import { DataSource } from "typeorm";
-import { PasswordResetTokenEntity } from "./auth/authentication/entities/password-reset-token.entity";
+import { FileDeletionEntity } from "./storage/file-deletion/entities/file-deletion.entity";
+import { IdempotencyKeyEntity } from "./common/idempotency/entities/idempotency-key.entity";
 import { RefreshTokenEntity } from "./auth/authentication/entities/refresh-token.entity";
+import { PasswordResetTokenEntity } from "./auth/authentication/entities/password-reset-token.entity";
 import { Role } from "./auth/authorization/enum/roles.enum";
-import { DocumentFileEntity } from "./features/document/document-file/entities/document-file.entity";
-import { ExtractedDocumentQueueEntity } from "./features/document/extracted-document-queue/entities/extracted-document-queue.entity";
-import { IncomingDocumentStatusHistoryEntity } from "./features/document/incoming/entities/incoming-document-status-history-entity";
-import { IncomingDocumentEntity } from "./features/document/incoming/entities/incoming-document-entity";
-import { OutgoingDocumentEntity } from "./features/document/outgoing/entities/outgoing-document-entity";
-import { UserManagementPermissionsEntity } from "./features/permissions/entities/user-management-permissions-entity";
-import { UserPermissionsEntity } from "./features/permissions/entities/user-permissions-entity";
-import { DivisionEntity } from "./features/user/entities/division.entity";
-import { RoleEntity } from "./features/user/entities/role.entity";
 import { UserEntity } from "./features/user/entities/user.entity";
+import { RoleEntity } from "./features/user/entities/role.entity";
+import { DivisionEntity } from "./features/user/entities/division.entity";
+import { NotificationEntity } from "./features/notification/entities/notification.entity";
+import { NotificationOnReadEntity } from "./features/notification/entities/notification-on-read.entity";
+import { UserPermissionsEntity } from "./features/permissions/entities/user-permissions-entity";
+import { UserManagementPermissionsEntity } from "./features/permissions/entities/user-management-permissions-entity";
+import { DocumentAuditEntity } from "./features/document/audit/entity/document-audit.entity";
+import { DocumentFileEntity } from "./features/document/document-file/entities/document-file.entity";
+import { DocumentTrackingTokenEntity } from "./features/document/document-file/entities/document-tracking-token-entity";
+import { ExtractedDocumentQueueEntity } from "./features/document/extracted-document-queue/entities/extracted-document-queue.entity";
+import { InvalidationResponseEntity } from "./features/document/extracted-document-queue/entities/invalidation-response.entity";
+import { OutgoingDocumentEntity } from "./features/document/outgoing/entities/outgoing-document-entity";
+import { IncomingDocumentEntity } from "./features/document/incoming/entities/incoming-document-entity";
+import { IncomingDocumentAssignmentCountEntity } from "./features/document/incoming/entities/incoming-document-assignment-count.entity";
+import { IncomingDocumentAssignmentEntity } from "./features/document/incoming/entities/incoming-document-assignment.entity";
+import { IncomingDocumentStatusHistoryEntity } from "./features/document/incoming/entities/incoming-document-status-history-entity";
+import { IncomingDocumentActivityEntity } from "./features/document/incoming/entities/incoming-document-activity.entity";
+import { IncomingDocumentRoutingEntity } from "./features/document/incoming/entities/incoming-document-routing.entity";
+import { IncomingDocumentRoutingAssignmentCounterEntity } from "./features/document/incoming/entities/incoming-document-routing-assignment-counter.entity";
 
 /*
  * Seed the static data an empty database needs before anyone can log in:
@@ -45,18 +57,30 @@ const dataSource = new DataSource({
   type: "postgres",
   url: process.env.DATABASE_URL,
   entities: [
-    PasswordResetTokenEntity,
+    FileDeletionEntity,
+    IdempotencyKeyEntity,
     RefreshTokenEntity,
-    DocumentFileEntity,
-    ExtractedDocumentQueueEntity,
-    IncomingDocumentStatusHistoryEntity,
-    IncomingDocumentEntity,
-    OutgoingDocumentEntity,
-    UserManagementPermissionsEntity,
-    UserPermissionsEntity,
-    DivisionEntity,
-    RoleEntity,
+    PasswordResetTokenEntity,
     UserEntity,
+    RoleEntity,
+    DivisionEntity,
+    NotificationEntity,
+    NotificationOnReadEntity,
+    UserPermissionsEntity,
+    UserManagementPermissionsEntity,
+    DocumentAuditEntity,
+    DocumentFileEntity,
+    DocumentTrackingTokenEntity,
+    ExtractedDocumentQueueEntity,
+    InvalidationResponseEntity,
+    OutgoingDocumentEntity,
+    IncomingDocumentEntity,
+    IncomingDocumentAssignmentCountEntity,
+    IncomingDocumentAssignmentEntity,
+    IncomingDocumentStatusHistoryEntity,
+    IncomingDocumentActivityEntity,
+    IncomingDocumentRoutingEntity,
+    IncomingDocumentRoutingAssignmentCounterEntity,
   ],
   synchronize: false,
 });

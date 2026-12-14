@@ -8,10 +8,8 @@ import {
 } from "typeorm";
 
 import { UserEntity } from "../../../user/entities/user.entity";
-import {
-  IncomingDocumentEntity,
-  IncomingDocumentStatus,
-} from "./incoming-document-entity";
+import { IncomingDocumentEntity } from "./incoming-document-entity";
+import type { IncomingDocumentStatus } from "./incoming-document-entity";
 
 @Entity("incoming_document_status_histories")
 export class IncomingDocumentStatusHistoryEntity {
@@ -34,14 +32,14 @@ export class IncomingDocumentStatusHistoryEntity {
 
   @Column({
     type: "enum",
-    enum: IncomingDocumentStatus,
+    enum: ["pending", "ongoing", "complete"],
     enumName: "incoming_document_status",
   })
   status_from!: IncomingDocumentStatus;
 
   @Column({
     type: "enum",
-    enum: IncomingDocumentStatus,
+    enum: ["pending", "ongoing", "complete"],
     enumName: "incoming_document_status",
   })
   status_to!: IncomingDocumentStatus;
