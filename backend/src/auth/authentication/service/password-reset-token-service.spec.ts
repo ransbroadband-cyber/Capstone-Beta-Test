@@ -30,10 +30,10 @@ jest.mock("crypto", () => {
 });
 
 /**
- * Mock `argon2` so that `argon2.hash` returns a fixed string
+ * Mock `bcryptjs` so that `bcryptjs.hash` returns a fixed string
  * instead of performing an actual expensive hash.
  */
-jest.mock("argon2", () => ({
+jest.mock("bcryptjs", () => ({
   hash: jest.fn().mockResolvedValue("mock-hashed-password"),
 }));
 
@@ -326,7 +326,7 @@ describe("PasswordResetService", () => {
      * 1. The raw token is hashed before lookup
      * 2. The lookup uses `findByTokenHashForUpdate` inside a transaction
      *    (pessimistic write lock for concurrency safety)
-     * 3. argon2 hashes the new password
+     * 3. bcryptjs hashes the new password
      * 4. UserRepository.updatePassword is called with the new hash and
      *    the transaction manager
      * 5. All existing refresh tokens for the user are deleted (invalidating

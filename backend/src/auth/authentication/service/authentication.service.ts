@@ -1,7 +1,7 @@
 import { randomBytes } from "node:crypto";
 import { Injectable, UnauthorizedException } from "@nestjs/common";
 import { JwtService } from "@nestjs/jwt";
-import * as argon2 from "argon2";
+import * as bcrypt from "bcryptjs";
 import { DataSource, EntityManager } from "typeorm";
 import type { UserEntity } from "../../../features/user/entities/user.entity";
 import { UserRepository } from "../../../features/user/repository/user.repository";
@@ -121,7 +121,7 @@ export class AuthenticationService {
 
     if (!userData) throw new UnauthorizedException("Invalid credentials");
 
-    const passwordMatches = await argon2.verify(userData.password, password);
+    const passwordMatches = await bcrypt.compare(password, userData.password);
 
     if (!passwordMatches) {
       throw new UnauthorizedException("Invalid credentials");

@@ -4,7 +4,7 @@ import {
   Injectable,
   NotFoundException,
 } from "@nestjs/common";
-import * as argon2 from "argon2";
+import * as bcrypt from "bcryptjs";
 import { DataSource } from "typeorm";
 import { UserRepository } from "../../../features/user/repository/user.repository";
 import { generateToken, hashToken } from "../../../util/token";
@@ -95,7 +95,7 @@ export class PasswordResetService {
         throw new BadRequestException("Invalid or expired password reset link");
       }
 
-      const newPassword = await argon2.hash(dto.new_password);
+      const newPassword = await bcrypt.hash(dto.new_password, 10);
 
       const res = await this.userRepository.updatePassword(
         resetToken.user_id,

@@ -1,5 +1,5 @@
 import "dotenv/config";
-import * as argon2 from "argon2";
+import * as bcrypt from "bcryptjs";
 import { DataSource } from "typeorm";
 import { PasswordResetTokenEntity } from "./auth/authentication/entities/password-reset-token.entity";
 import { RefreshTokenEntity } from "./auth/authentication/entities/refresh-token.entity";
@@ -112,7 +112,7 @@ async function seedSuperAdmin(dataSource: DataSource): Promise<void> {
     return;
   }
 
-  const passwordHash = await argon2.hash(password);
+  const passwordHash = await bcrypt.hash(password, 10);
 
   await userRepository.save(
     userRepository.create({

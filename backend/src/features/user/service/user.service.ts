@@ -5,7 +5,7 @@ import {
   NotFoundException,
   UnauthorizedException,
 } from "@nestjs/common";
-import * as argon2 from "argon2";
+import * as bcrypt from "bcryptjs";
 import { DataSource, EntityManager } from "typeorm";
 import { Role } from "../../../auth/authorization/enum/roles.enum";
 import { PaginatedResponse } from "../../../common/pagination/paginated-response";
@@ -111,7 +111,7 @@ export class UserService {
     manager: EntityManager,
     division: DivisionEntity | null,
   ): Promise<UserEntity> {
-    const hashedPass = await argon2.hash(userData.password);
+    const hashedPass = await bcrypt.hash(userData.password, 10);
 
     return await this.userRepository.save(
       {
@@ -324,7 +324,7 @@ export class UserService {
   }
 
   async updateUserPassword(dto: UpdateUserPasswordDto): Promise<void> {
-    const hashedPassword = await argon2.hash(dto.password);
+    const hashedPassword = await bcrypt.hash(dto.password, 10);
 
     const updated = await this.userRepository.updatePassword(dto.user_id, hashedPassword);
 
